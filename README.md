@@ -1,10 +1,10 @@
-# PowerShell Automation | Infrastructure Operations
+# PowerShell Automation
 
 [![Account review validation](https://github.com/PureAfrican-dev/PowerShell-Automation/actions/workflows/validate.yml/badge.svg)](https://github.com/PureAfrican-dev/PowerShell-Automation/actions/workflows/validate.yml)
 
-**Portfolio lab: read-only directory account review**
+**Read-only directory account review (practice lab)**
 
-This independent example demonstrates a repeatable approach to account lifecycle review using PowerShell 7. It is inspired by real infrastructure administration workflows, but the implementation and test data are purpose-built for this public portfolio and contain no employer or tenant information.
+I use PowerShell in my infrastructure work, including directory and account review. This AI-assisted practice example explores how to classify accounts from a CSV in PowerShell 7 without connecting to a tenant or modifying identities. It uses synthetic records and is not the script or data from my employer.
 
 ## What the lab demonstrates
 
