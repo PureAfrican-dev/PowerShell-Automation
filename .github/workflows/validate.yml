@@ -1,0 +1,55 @@
+name: Account review validation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Get-AccountReview.ps1'
+      - 'Test-AccountReview.ps1'
+      - '.github/workflows/validate.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'Get-AccountReview.ps1'
+      - 'Test-AccountReview.ps1'
+      - '.github/workflows/validate.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: PowerShell / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Show runtime version
+        shell: pwsh
+        run: $PSVersionTable.PSVersion
+      - name: Parse PowerShell scripts
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          foreach ($file in @('Get-AccountReview.ps1', 'Test-AccountReview.ps1')) {
+            $tokens = $null
+            $parseErrors = $null
+            $path = Join-Path $PWD $file
+            [System.Management.Automation.Language.Parser]::ParseFile($path, [ref] $tokens, [ref] $parseErrors) | Out-Null
+            if ($parseErrors.Count -gt 0) {
+              $parseErrors | ForEach-Object { Write-Host $_.Message }
+              throw "PowerShell syntax validation failed: $file"
+            }
+            Write-Host "Syntax valid: $file"
+          }
+      - name: Run synthetic account-review smoke test
+        shell: pwsh
+        run: ./Test-AccountReview.ps1
