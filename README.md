@@ -1,5 +1,7 @@
 # PowerShell Automation | Infrastructure Operations
 
+[![Account review validation](https://github.com/PureAfrican-dev/PowerShell-Automation/actions/workflows/validate.yml/badge.svg)](https://github.com/PureAfrican-dev/PowerShell-Automation/actions/workflows/validate.yml)
+
 **Portfolio lab: read-only directory account review**
 
 This independent example demonstrates a repeatable approach to account lifecycle review using PowerShell 7. It is inspired by real infrastructure administration workflows, but the implementation and test data are purpose-built for this public portfolio and contain no employer or tenant information.
@@ -27,7 +29,7 @@ Clone this repository and run the offline smoke test. No Azure subscription, Gra
 pwsh -NoProfile -File ./Test-AccountReview.ps1
 ~~~
 
-Expected result: PASS: 11 classification scenarios and duplicate-ID rejection. Test execution in a PowerShell runtime is pending; the example is not a production-validated tool.
+Expected result: PASS: 11 classification scenarios and duplicate-ID rejection. Both Windows Server 2025 and Ubuntu 24.04 jobs passed the script parsing and synthetic smoke tests in the [initial GitHub Actions run](https://github.com/PureAfrican-dev/PowerShell-Automation/actions/runs/51499291852). This is not a production-validated tool; real directory integration and live data have not been tested.
 
 To review your own synthetic input, save the example below as accounts.csv.
 
